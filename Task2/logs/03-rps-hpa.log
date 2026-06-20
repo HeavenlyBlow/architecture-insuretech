@@ -1,0 +1,39 @@
+Command:
+kubectl -n insuretech-task2 get hpa scaletestapp-rps
+kubectl -n insuretech-task2 get pods
+kubectl get --raw '/apis/custom.metrics.k8s.io/v1beta1/namespaces/insuretech-task2/pods/*/http_requests_per_second'
+
+22:55:18
+NAME               REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp-rps   Deployment/scaletestapp   <unknown>/5   1         10        0          7s
+NAME                            READY   STATUS    RESTARTS   AGE
+load-generator                  1/1     Running   0          17m
+scaletestapp-57dbf84dd6-ldtsq   1/1     Running   0          15m
+http_requests_per_second value: 77381m
+
+22:55:33
+NAME               REFERENCE                 TARGETS    MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp-rps   Deployment/scaletestapp   78683m/5   1         10        1          22s
+NAME                            READY   STATUS    RESTARTS   AGE
+load-generator                  1/1     Running   0          17m
+scaletestapp-57dbf84dd6-ldtsq   1/1     Running   0          16m
+scaletestapp-57dbf84dd6-s6ltk   1/1     Running   0          7s
+scaletestapp-57dbf84dd6-sxnpk   1/1     Running   0          7s
+scaletestapp-57dbf84dd6-vftl4   1/1     Running   0          7s
+scaletestapp-57dbf84dd6-zxrw8   1/1     Running   0          7s
+
+22:56:04
+NAME               REFERENCE                 TARGETS   MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp-rps   Deployment/scaletestapp   7969m/5   1         10        10         53s
+NAME                            READY   STATUS    RESTARTS   AGE
+load-generator                  1/1     Running   0          18m
+scaletestapp-57dbf84dd6-47rtd   1/1     Running   0          23s
+scaletestapp-57dbf84dd6-gblwq   1/1     Running   0          23s
+scaletestapp-57dbf84dd6-lb4zt   1/1     Running   0          23s
+scaletestapp-57dbf84dd6-ldtsq   1/1     Running   0          16m
+scaletestapp-57dbf84dd6-pq5fm   1/1     Running   0          23s
+scaletestapp-57dbf84dd6-s6ltk   1/1     Running   0          38s
+scaletestapp-57dbf84dd6-sxnpk   1/1     Running   0          38s
+scaletestapp-57dbf84dd6-vftl4   1/1     Running   0          38s
+scaletestapp-57dbf84dd6-z7jx6   1/1     Running   0          23s
+scaletestapp-57dbf84dd6-zxrw8   1/1     Running   0          38s
