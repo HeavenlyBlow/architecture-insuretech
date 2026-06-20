@@ -1,0 +1,12 @@
+Command:
+kubectl -n monitoring run prom-query --image=busybox:1.36 --restart=Never --rm -i --quiet -- wget -qO- 'http://prometheus-server/api/v1/query?query=http_requests_total'
+
+Output:
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"http_requests_total","app_kubernetes_io_name":"scaletestapp","instance":"10.42.0.7:8080","job":"kubernetes-pods","namespace":"insuretech-task2","node":"k3d-architecture-insuretech-agent-0","pod":"scaletestapp-57dbf84dd6-ldtsq","pod_template_hash":"57dbf84dd6"},"value":[1781981575.743,"49842"]}]}}
+
+Command:
+kubectl get --raw /apis/custom.metrics.k8s.io/v1beta1 | tr ',' '\n' | rg 'http_requests_per_second|pods'
+
+Output:
+"resources":[{"name":"pods/http_requests_per_second"
+{"name":"namespaces/http_requests_per_second"
